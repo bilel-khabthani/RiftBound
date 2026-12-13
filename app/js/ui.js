@@ -212,13 +212,13 @@
     var thumbSrc = esc(char.image.replace(/\.webp$/i, '-thumb.webp'));
     var srcset = esc(thumbSrc + ' 160w, ' + imageSrc + ' 480w, ' + largeSrc + ' 800w');
     var sizes =
-      variant === 'thumb'
+      variant === 'thumb' || variant === 'lane'
         ? '160px'
         : variant === 'dossier'
           ? '(max-width: 700px) 100vw, 340px'
           : '(max-width: 640px) 100vw, 480px';
-    var alt = variant === 'thumb' ? '' : esc(char.imageAlt || 'Portrait of ' + char.name);
-    var aria = variant === 'thumb' ? ' aria-hidden="true"' : '';
+    var alt = variant === 'thumb' || variant === 'lane' ? '' : esc(char.imageAlt || 'Portrait of ' + char.name);
+    var aria = variant === 'thumb' || variant === 'lane' ? ' aria-hidden="true"' : '';
     return (
       '<div class="' + frameClass + ' has-image"' + frameStyle + aria + '>' +
       svgMarkup +
@@ -230,7 +230,7 @@
       sizes +
       '" alt="' +
       alt +
-      '" width="480" height="600" loading="' + (variant === 'dossier' || variant === 'fan' ? 'eager' : 'lazy') + '" fetchpriority="' + (variant === 'thumb' ? 'low' : 'auto') + '" decoding="async" style="object-position:' +
+      '" width="480" height="600" loading="' + (variant === 'dossier' || variant === 'fan' || variant === 'lane' ? 'eager' : 'lazy') + '" fetchpriority="' + (variant === 'thumb' ? 'low' : 'auto') + '" decoding="async" style="object-position:' +
       esc(char.focal || '50% 28%') +
       '" onerror="this.remove()">' +
       roleBadge +
@@ -1606,7 +1606,7 @@
       '<span>' +
       esc(lane.role) +
       '</span></div><div class="lane-duel"><div class="lane-fighter player">' +
-      portraitFor(lane.player, 'thumb') +
+      portraitFor(lane.player, 'lane') +
       '<div class="lane-fighter-copy"><span class="side-label">You</span><b>' +
       esc(lane.player.name) +
       '</b><span class="lane-ovr">OVR ' +
@@ -1614,9 +1614,9 @@
       ' · ' +
       esc(lane.fit.label) +
       ' fit</span></div><span class="lane-score">' +
-      lane.playerScore.toFixed(1) +
+      (lane.winner ? lane.playerScore.toFixed(1) : '–') +
       '</span></div><div class="lane-vs">VS</div><div class="lane-fighter enemy">' +
-      portraitFor(lane.enemy, 'thumb') +
+      portraitFor(lane.enemy, 'lane') +
       '<div class="lane-fighter-copy"><span class="side-label">Enemy</span><b>' +
       esc(lane.enemy.name) +
       '</b><span class="lane-ovr">OVR ' +
@@ -1626,7 +1626,7 @@
       ' · DEF ' +
       lane.enemy.def +
       '</span></div><span class="lane-score">' +
-      lane.enemyScore.toFixed(1) +
+      (lane.winner ? lane.enemyScore.toFixed(1) : '–') +
       '</span></div></div>' +
       (lane.rivalry ? '<div class="lane-rivalry">' + esc(lane.rivalry.label) + ' — ' + esc(lane.rivalry.taunt) + '</div>' : '') +
       '<div class="lane-result">' +

@@ -4422,7 +4422,8 @@ h1 {
 /* ============================================================
    CONTRAST FIX + ADAPTIVE MOBILE (designed down to 360px)
    ============================================================ */
-.battle-shell { color: #f1e6cb; }
+.battle-shell .battle-head { color: #f1e6cb; }
+.battle-shell .coach { color: var(--ink); }
 .battle-shell .battle-head h1 { color: #f8f3e8; }
 .battle-shell .battle-head .lede { color: #d8cbb2; }
 .battle-shell .battle-head { border-bottom-color: rgba(200, 164, 90, 0.55); }
@@ -4463,4 +4464,24 @@ h1 {
   .decision-actions { grid-template-columns: 1fr 1fr; }
   .decision-actions .btn-primary { grid-column: 1 / -1; }
   .rank-widget { max-width: 32vw; }
+}
+
+/* BATTLE MOBILE COMPACT — short sticky decision bar, compact duel rows */
+@media (max-width: 640px) {
+  .battle-decisions { padding: 12px; gap: 10px; }
+  .battle-decisions h2 { font-size: 1.15rem; margin: 4px 0 2px; }
+  .battle-decisions p { display: none; }
+  .battle-decisions .eyebrow { font-size: 11px; }
+  .decision-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .decision-actions .btn { min-height: 44px; font-size: 12px; padding: 8px 6px; }
+  .lane-fighter .char-portrait { width: 60px; height: 60px; flex: 0 0 60px; }
+  .lane-fighter-copy b { font-size: 15px; }
+  .lane-fighter-copy .lane-ovr { font-size: 12px; }
+  .lane-score { font-size: 18px; }
+  .battle-lane { padding: 10px 12px; }
+  .lane-role { margin-bottom: 6px; }
+}
+@media (max-width: 400px) {
+  .battle-decisions h2 { font-size: 1.05rem; }
+  .lane-fighter .char-portrait { width: 52px; height: 52px; flex-basis: 52px; }
 }
