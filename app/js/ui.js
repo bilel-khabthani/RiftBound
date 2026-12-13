@@ -364,7 +364,7 @@
       '<div class="breadcrumbs"><a href="#/draft">Draft</a><span>/</span><span>Battle</span></div><div class="battle-head"><div><span class="eyebrow">The rift opens</span><h1>' +
       esc(run.realm.name) + ' · ' + esc(run.tier.label) + ' squad</h1><p class="lede">' +
       esc(modeLabel(run.mode)) + ' mode · Seed ' + esc(run.seed) + '. Live lanes — spend Momentum between duels.</p></div><div class="battle-scoreboard"><span>Lanes</span><b id="battle-score" aria-live="polite">' + battle.wins + ' — ' + battle.losses + '</b><em>Momentum ◆ ' + (state.momentum || 0) + '</em></div></div>' +
-      '<div class="battle-arena">' + battle.lanes.map(function (lane, index) { return battleLane(lane, index); }).join('') + '</div>' +
+      '<div class="battle-arena">' + battle.lanes.map(function (lane, index) { return battleLane(lane, index, true); }).join('') + '</div>' +
       decisions +
       '</div>'
     );
@@ -1592,11 +1592,12 @@
     );
   }
 
-  function battleLane(lane, index) {
+  function battleLane(lane, index, forceRevealed) {
     return (
       '<article class="battle-lane ' +
       (lane.winner === 'player' ? 'is-win' : lane.winner === 'enemy' ? 'is-loss' : 'is-pending') +
       (lane.suddenDeath ? ' is-sudden-death' : '') +
+      (forceRevealed ? ' is-revealed' : '') +
       '" data-lane="' +
       index +
       '" style="--i:' +

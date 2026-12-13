@@ -4474,6 +4474,7 @@ h1 {
   .battle-decisions .eyebrow { font-size: 11px; }
   .decision-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .decision-actions .btn { min-height: 44px; font-size: 12px; padding: 8px 6px; }
+  .lane-fighter { grid-template-columns: 60px minmax(0, 1fr) auto; }
   .lane-fighter .char-portrait { width: 60px; height: 60px; flex: 0 0 60px; }
   .lane-fighter-copy b { font-size: 15px; }
   .lane-fighter-copy .lane-ovr { font-size: 12px; }
@@ -4483,5 +4484,6 @@ h1 {
 }
 @media (max-width: 400px) {
   .battle-decisions h2 { font-size: 1.05rem; }
+  .lane-fighter { grid-template-columns: 52px minmax(0, 1fr) auto; }
   .lane-fighter .char-portrait { width: 52px; height: 52px; flex-basis: 52px; }
 }
