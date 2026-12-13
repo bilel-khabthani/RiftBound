@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIFTBOUND — Draft legends. Face villains. Go 5-0.</title>
+  <meta name="description" content="A five-on-five draft roguelite. Draft public-domain legends from six rift realms, duel a five-villain kill squad, and chase the perfect 5-0. Every card shows origin, signature, OVR, OFF and DEF.">
+  <meta name="theme-color" content="#efe9dc">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="RIFTBOUND — Draft legends. Face villains. Go 5-0.">
+  <meta property="og:description" content="Draft public-domain legends from six rift realms, duel five villains, and chase the perfect 5-0.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='2' fill='%23efe9dc' stroke='%231b1a17' stroke-width='1.4'/%3E%3Cpath d='M12 3 20 8v8l-8 5-8-5V8z' fill='none' stroke='%231b1a17' stroke-width='1.4'/%3E%3Cpath d='M12 7l-3 5h2.5L10 17l5-6h-3z' fill='%23a63226'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="RIFTBOUND home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z"></path><path d="M13 6 L8 13 H12 L11 18 L16 11 H12 Z"></path></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Riftbound</span>
+          <span class="brand-sub">Draft · Duel · 5-0</span>
+        </span>
+      </a>
+      <span id="rank-widget" class="rank-widget" hidden></span><nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#/codex">Codex</a>
+        <a class="nav-link" href="#/how-to-play">Manual</a>
+        <a class="nav-link" href="#/about">About</a>
+        <a class="btn btn-primary header-cta" href="#/">Start run</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#/" aria-label="RIFTBOUND home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z"></path><path d="M13 6 L8 13 H12 L11 18 L16 11 H12 Z"></path></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Riftbound</span>
+            <span class="brand-sub">Draft · Duel · 5-0</span>
+          </span>
+        </a>
+        <p>Six rift realms. Ninety legends. Forty-eight villains. One perfect record. Built to run entirely in your browser.</p>
+        <span class="footer-tag">Public-domain legends</span>
+      </div>
+      <div class="footer-col">
+        <h3>Play</h3>
+        <div class="footer-links">
+          <a href="#/">Choose a realm</a>
+          <a href="#/codex">Codex</a>
+          <a href="#/how-to-play">How to play</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>World</h3>
+        <div class="footer-links">
+          <a href="#/about">About the game</a>
+          <a href="#/codex">Legends &amp; villains</a>
+          <a href="#/how-to-play">Ratings &amp; roles</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <div class="footer-links">
+          <a href="#/privacy">Privacy</a>
+          <a href="#/terms">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RIFTBOUND. Myth, folklore, history and classic literature, remixed for entertainment.</span>
+      <span>Original worlds. Public-domain legends. No licensed likenesses.</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dossier-dialog" class="dossier-dialog" aria-labelledby="dossier-title">
+    <button type="button" class="icon-btn dossier-close" data-close-dossier aria-label="Close dossier">×</button>
+    <div id="dossier-content"></div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">RIFTBOUND needs JavaScript enabled to run the draft and battle simulations.</div>
+  </noscript>
+
+  <script src="js/rng.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sim-core.js"></script>
+<script src="js/game.js"></script>
+  <script src="js/supabase-config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
