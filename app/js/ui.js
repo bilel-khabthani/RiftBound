@@ -230,7 +230,7 @@
       sizes +
       '" alt="' +
       alt +
-      '" width="480" height="600" loading="' + (variant === 'thumb' ? 'lazy' : 'eager') + '" decoding="async" style="object-position:' +
+      '" width="480" height="600" loading="' + (variant === 'dossier' || variant === 'fan' ? 'eager' : 'lazy') + '" fetchpriority="' + (variant === 'thumb' ? 'low' : 'auto') + '" decoding="async" style="object-position:' +
       esc(char.focal || '50% 28%') +
       '" onerror="this.remove()">' +
       roleBadge +
@@ -371,12 +371,24 @@
   }
 
 
-  function loadLobbyExtras() {
+  var lobbyCache = {};
+  function cachedLobbyCall(key, action, body) {
+    if (!lobbyCache[key]) {
+      lobbyCache[key] = window.RiftAPI.call(action, body || {}).catch(function (err) {
+        delete lobbyCache[key];
+        throw err;
+      });
+    }
+    return lobbyCache[key];
+  }
+
+  function loadLobbyExtras(force) {
+    if (force) lobbyCache = {};
     var ghostList = document.getElementById('ghost-list');
     var armoryList = document.getElementById('armory-list');
     var collectionBox = document.getElementById('collection-progress');
     if (!window.RiftAPI || (!ghostList && !armoryList && !collectionBox)) return;
-    window.RiftAPI.call('ghosts', window.__riftMe && window.__riftMe.rating ? { nearPoints: window.__riftMe.rating.points } : {}).then(function (res) {
+    cachedLobbyCall('ghosts', 'ghosts', window.__riftMe && window.__riftMe.rating ? { nearPoints: window.__riftMe.rating.points } : {}).then(function (res) {
       if (!ghostList) return;
       var ghosts = res.ghosts || [];
       ghostList.innerHTML = ghosts.length ? ghosts.slice(0, 5).map(function (g) {
@@ -384,7 +396,7 @@
         return '<div class="lobby-row"><span><b>' + esc(realm ? realm.name : g.realm_id) + '</b> · ' + esc(g.tier_id) + ' · ' + g.rating_points + ' pts</span><button class="btn btn-ghost btn-sm" data-action="ghost-challenge" data-id="' + esc(g.id) + '">Challenge</button></div>';
       }).join('') : '<p class="hint">No ghosts yet — win an online run to publish the first.</p>';
     }).catch(function () { if (ghostList) ghostList.innerHTML = '<p class="hint">Ghost rivals unavailable offline.</p>'; });
-    window.RiftAPI.call('cosmetics', {}).then(function (res) {
+    cachedLobbyCall('cosmetics', 'cosmetics', {}).then(function (res) {
       var balEl = document.getElementById('flame-balance');
       if (balEl) balEl.textContent = res.balance;
       if (!armoryList) return;
@@ -398,13 +410,13 @@
         return '<div class="lobby-row"><span><b>' + esc(item.name) + '</b> · ' + esc(item.kind) + '</span>' + btn + '</div>';
       }).join('');
     }).catch(function () { if (armoryList) armoryList.innerHTML = '<p class="hint">Armory unavailable offline.</p>'; });
-    window.RiftAPI.call('collection', {}).then(function (res) {
+    cachedLobbyCall('collection', 'collection', {}).then(function (res) {
       if (!collectionBox) return;
       collectionBox.innerHTML = '<p><b>' + res.mastered + '/' + res.total + '</b> mastered · ' + res.seen + ' seen</p><p class="hint">Mastery: be part of a winning squad 3 times. Seen: drafted in a completed online run.</p>';
     }).catch(function () { if (collectionBox) collectionBox.innerHTML = '<p class="hint">Collection unavailable offline.</p>'; });
     var lbList = document.getElementById('leaderboard-list');
     if (lbList) {
-      window.RiftAPI.call('leaderboard', {}).then(function (res) {
+      cachedLobbyCall('leaderboard', 'leaderboard', {}).then(function (res) {
         var meId = window.__riftMe && window.__riftMe.player ? window.__riftMe.player.id : null;
         lbList.innerHTML = (res.entries || []).slice(0, 5).map(function (e) {
           return '<div class="lobby-row' + (e.playerId === meId ? ' is-you' : '') + '"><span><b>#' + e.rank + ' ' + esc(e.displayName) + '</b> · ' + e.points + ' pts</span><span class="hint">' + e.wins + 'W · ' + e.perfects + ' perfect</span></div>';
@@ -413,7 +425,7 @@
     }
     var gList = document.getElementById('gauntlet-list');
     if (gList) {
-      window.RiftAPI.call('gauntlet-board', {}).then(function (res) {
+      cachedLobbyCall('gauntlet-board', 'gauntlet-board', {}).then(function (res) {
         var meId2 = window.__riftMe && window.__riftMe.player ? window.__riftMe.player.id : null;
         gList.innerHTML = (res.entries || []).slice(0, 5).map(function (e) {
           var realm = Game.getRealm(e.realmId);
@@ -423,7 +435,7 @@
     }
     var dailyBtn = document.getElementById('daily-button');
     if (dailyBtn) {
-      window.RiftAPI.call('daily-status', {}).then(function (res) {
+      cachedLobbyCall('daily-status', 'daily-status', {}).then(function (res) {
         dailyBtn.textContent = 'Daily Rift' + (res.todayDone ? ' · done' : res.streak ? ' · streak ' + res.streak : '');
       }).catch(function () { /* keep default label */ });
     }
@@ -448,9 +460,9 @@
         navigate('#/draft');
       }).catch(fail);
     } else if (action === 'buy-cosmetic') {
-      window.RiftAPI.call('buy-cosmetic', { cosmeticId: el.getAttribute('data-id') }).then(function () { toast('Purchased.'); loadLobbyExtras(); loadRankWidget(); }).catch(fail);
+      window.RiftAPI.call('buy-cosmetic', { cosmeticId: el.getAttribute('data-id') }).then(function () { toast('Purchased.'); loadLobbyExtras(true); loadRankWidget(); }).catch(fail);
     } else if (action === 'equip-cosmetic') {
-      window.RiftAPI.call('equip', { kind: el.getAttribute('data-kind'), cosmeticId: el.getAttribute('data-id') }).then(function () { toast('Equipped.'); loadLobbyExtras(); }).catch(fail);
+      window.RiftAPI.call('equip', { kind: el.getAttribute('data-kind'), cosmeticId: el.getAttribute('data-id') }).then(function () { toast('Equipped.'); loadLobbyExtras(true); }).catch(fail);
     } else if (action === 'tournament-next') {
       var run = Game.getRun();
       window.RiftAPI.call('tournament-next', { tournamentId: run.tournamentId }).then(function (res) {
@@ -461,7 +473,7 @@
     } else if (action === 'season-claim') {
       window.RiftAPI.call('season-claim', {}).then(function (res) {
         toast(res.granted && res.granted.length ? 'Season rewards claimed: ' + res.granted.join(', ') : 'No season rewards to claim yet.');
-        loadLobbyExtras();
+        loadLobbyExtras(true);
       }).catch(fail);
     } else if (action === 'gauntlet-next') {
       var run2 = Game.getRun();
@@ -1125,8 +1137,7 @@
             '<div class="fan-card ' +
             rarityClass(c.rarity) +
             '">' +
-            portraitFor(c) +
-            '<div class="fan-info"><span class="fan-rarity">' +
+            portraitFor(c, 'fan') + '<div class="fan-info"><span class="fan-rarity">' +
             esc(rarity.label) +
             '</span><b>' +
             esc(c.name) +
